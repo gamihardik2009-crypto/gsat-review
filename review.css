@@ -1,0 +1,183 @@
+/* Keep the controls neutral so each page's color is easy to compare. */
+body {
+  border-block-start: 0;
+  --bar-size: 60px;
+}
+html { scroll-padding-top: 110px; }
+.review {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex: none;
+  background: #242322;
+  color: #faf8f2;
+  font: 600 14px/1.2 var(--sans);
+  border-bottom: 3px solid var(--accent, var(--green, var(--wine)));
+  box-shadow: 0 2px 8px #21150f19;
+}
+.review-inner {
+  width: min(100% - 40px, 1180px);
+  margin: auto;
+  min-height: var(--bar-size);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.review-versions, .review-tabs, .review-colors, .review-swatches, .review-copy {
+  display: flex;
+  align-items: center;
+}
+.review-versions, .review-colors { gap: 14px; }
+.review-caption {
+  font: 500 11px/1.2 var(--mono);
+  color: #e3dbcb;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.review a { text-decoration: none; }
+.review :focus-visible {
+  outline: 2px solid #f4d08c;
+  outline-offset: 3px;
+}
+.review-tabs {
+  border-radius: 7px;
+  padding: 3px;
+  background-color: #393736;
+}
+.review-tabs a {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 32px;
+  border-radius: 5px;
+  color: #f3ede4;
+}
+.review-tabs a:hover { background: #504d49; }
+.review-tabs a[aria-current] {
+  color: #252321;
+  background-color: #fff9ec;
+  box-shadow: 0 1px 3px #1616144d;
+}
+#color-name {
+  min-width: 9ch;
+  text-align: end;
+}
+.review-swatches button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+.review-swatches button::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid #ffffff66;
+}
+.review-swatches button:hover::before {
+  border-color: white;
+}
+.review-swatches [aria-pressed=true]::before {
+  outline: 2px solid #fff7e6;
+  outline-offset: 2px;
+  border-color: transparent;
+}
+.review-swatches [aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 6px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.review-copy {
+  justify-self: end;
+  justify-content: center;
+  gap: 8px;
+  min-width: 156px;
+  min-height: 38px;
+  border: 1px solid #ffffff55;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+}
+.review-copy:hover { background: #ffffff17; }
+.review-hint { color: #e2d9c9; font-size: 13px; }
+.review-hint:hover { text-decoration: underline; }
+html[data-color]:not([data-color=burgundy]) {
+  --ink: color-mix(in srgb, var(--deep) 70%, #30241a);
+  --title-ink: var(--ink);
+  --muted: color-mix(in srgb, var(--deep) 49%, #867c6f);
+  --rule: color-mix(in srgb, var(--accent) 29%, #ddd1bc);
+  --desk: color-mix(in srgb, var(--accent) 9%, #f7efe1);
+  --grid: color-mix(in srgb, var(--accent) 7%, transparent);
+  --canvas: var(--desk);
+  --cream-muted: #f0e6d7;
+}
+@media (min-width: 768px) and (max-height: 900px) {
+  .site-header { min-height: 64px; }
+  .referral-layout { padding-block: 30px 22px; }
+  .certificate-layout { padding-block: 24px; }
+  .site-footer { padding-block: 9px; }
+}
+@media (max-width: 935px) {
+  .review-versions .review-caption { display: none; }
+  .review-tabs a { width: 44px; }
+  .review-swatches button { width: 34px; }
+  .review-inner { width: calc(100% - 28px); }
+}
+@media (max-width: 745px) {
+  .review-inner {
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+    padding-block: 7px;
+  }
+  .review-tabs a { width: clamp(38px, 12vw, 54px); }
+  .review-copy {
+    grid-area: 1/2;
+    min-width: 144px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .review-colors, .review-hint {
+    grid-column: 1/-1;
+    justify-self: center;
+    gap: 8px;
+  }
+  .review-hint { padding: 9px 0 6px; }
+  .review-swatches button { width: clamp(28px, 8vw, 38px); }
+  .review-swatches button::before { width: 21px; height: 21px; }
+  #color-name { font-size: 10px; letter-spacing: .06em; }
+}
+@media (max-width: 350px) {
+  .review-inner { width: calc(100% - 16px); }
+  .review-colors { gap: 5px; }
+  .review-swatches button::before { width: 19px; height: 19px; }
+}
+@media print {
+  .review { display: none; }
+}
+
+/* Give the counter its own line when a draft wraps on smaller screens. */
+[data-version=v1] .field textarea, [data-version=v2] .field-control textarea {
+  field-sizing: content;
+  min-height: 87px;
+  max-height: 260px;
+  padding-block-end: 3px;
+}
+[data-version=v1] .character-count, [data-version=v2] .character-count {
+  position: static;
+  display: block;
+  padding: 2px 8px;
+  text-align: right;
+}

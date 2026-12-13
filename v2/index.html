@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-version="v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebe9dc">
+  <meta name="description" content="Dedicate a song to someone with a personal note and a music prescription they can open and listen to.">
+  <title>Music Referral · Good Songs Are Therapy</title>
+  <link rel="icon" href="../assets/record-icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../review.css">
+  <script src="../release.js" defer></script>
+  <script src="../review.js" defer></script>
+  <script src="../app.js" defer></script>
+</head>
+<body class="referral-page">
+  <header class="site-header wrap">
+    <a class="wordmark" href="./" aria-label="Good Songs Are Therapy home">
+      <span class="record-mark" aria-hidden="true"></span>
+      <span>Good Songs<br>Are Therapy<span class="wordmark-period">.</span></span>
+    </a>
+    <a class="header-link" href="certificate.html?nomination=sample">
+      View sample certificate <span aria-hidden="true">&#8599;</span>
+    </a>
+  </header>
+
+  <main class="referral-layout wrap">
+    <div class="clipboard">
+      <span class="clipboard-clip" aria-hidden="true"></span>
+      <section class="referral-paper" aria-labelledby="form-title">
+        <div id="form-view">
+          <header class="form-header">
+            <div>
+              <h1 id="form-title">Music Referral</h1>
+              <p>Send someone a song and a few words of your own.</p>
+            </div>
+            <span class="rx-stamp" aria-hidden="true">&#8478;</span>
+          </header>
+
+          <form id="nomination-form" novalidate>
+            <div class="intake-fields">
+              <div class="intake-heading">
+                <p>Referral details</p>
+                <p aria-hidden="true">* Required</p>
+              </div>
+
+              <div class="intake-row">
+                <label for="sender">Your name <span aria-hidden="true">*</span></label>
+                <div class="field-control">
+                  <input id="sender" name="sender" autocomplete="name" placeholder="e.g. Jamie Reed" maxlength="80" required aria-describedby="sender-error" dir="auto">
+                  <p class="field-error" id="sender-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="intake-row">
+                <label for="recipient">Recipient’s name <span aria-hidden="true">*</span></label>
+                <div class="field-control">
+                  <input id="recipient" name="recipient" autocomplete="off" placeholder="e.g. Maya Lane" maxlength="80" required aria-describedby="recipient-error" dir="auto">
+                  <p class="field-error" id="recipient-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="intake-row">
+                <label for="message">Personal message <span aria-hidden="true">*</span></label>
+                <div class="field-control">
+                  <div class="message-field">
+                    <textarea id="message" name="message" placeholder="I heard this and thought of you…" rows="3" maxlength="400" required aria-describedby="message-error message-limit" dir="auto"></textarea>
+                    <span class="character-count" aria-hidden="true"><span id="message-count">0</span> / 400</span>
+                  </div>
+                  <span id="message-limit" class="visually-hidden">Up to 400 characters.</span>
+                  <p class="field-error" id="message-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="intake-row">
+                <label for="email">Your email <span class="optional">(optional)</span></label>
+                <div class="field-control">
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" aria-describedby="email-error">
+                  <p class="field-error" id="email-error" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <p class="form-hint">You’ll get a link to share with your recipient.</p>
+              <button class="button submit-button" type="submit" disabled>
+                Generate Nomination <span class="button-arrow" aria-hidden="true">&#8594;</span>
+              </button>
+            </div>
+            <noscript><p>Enable JavaScript to generate a nomination link.</p></noscript>
+          </form>
+        </div>
+
+        <div class="share-view" id="share-view" hidden>
+          <header class="form-header">
+            <h1 id="share-title" tabindex="-1">Your nomination is ready!</h1>
+            <span class="rx-stamp" aria-hidden="true">&#8478;</span>
+          </header>
+
+          <div class="share-field">
+            <div class="share-link-label">
+              <label for="share-url">Nomination link</label>
+              <p>For <strong id="share-recipient"></strong></p>
+            </div>
+            <div class="share-link-controls">
+              <input id="share-url" type="url" readonly spellcheck="false">
+              <button class="button" id="copy-link" type="button">Copy link <span class="copy-mark" aria-hidden="true"></span></button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
+          </div>
+
+          <div class="share-actions">
+            <a class="text-link" id="open-certificate" target="_blank" rel="noopener">Open certificate <span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+            <button class="text-link" id="start-over" type="button">Start another nomination</button>
+          </div>
+
+          <div class="presave-prompt">
+            <p>Want to pre-save the song, too?</p>
+            <a class="button button-outline" href="../assets/room-for-the-light.mp3" target="_blank" rel="noopener">
+              Pre-save the Song <span class="button-arrow" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured-track" aria-label="Featured song" data-player>
+        <img class="record-disc" src="../assets/listening-record.webp" alt="" width="576" height="576">
+        <div class="track-details">
+          <h2>Room for the Light</h2>
+          <p>June Vesper</p>
+        </div>
+        <button class="button preview-button" type="button" data-play>
+          <span class="play-mark" aria-hidden="true"></span>
+          <span data-play-text data-play-label="Play preview" data-pause-label="Pause preview">Play preview</span>
+        </button>
+        <audio src="../assets/room-for-the-light.mp3" preload="none"></audio>
+        <p class="visually-hidden" role="status" data-audio-status></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>A listening project by June Vesper</p>
+  </footer>
+</body>
+</html>
